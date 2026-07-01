@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivjeet | Portfolio</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-card: #13131c;
+    --border: #23233a;
+    --text: #e8e8f0;
+    --text-dim: #8b8ba3;
+    --accent: #7c5cff;
+    --accent2: #00d4ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== Navbar ===== */
+  nav {
+    position: fixed; top: 0; width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 6%;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .logo {
+    font-size: 1.4rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a { color: var(--text-dim); text-decoration: none; font-size: 0.95rem; transition: color .2s; }
+  nav a:hover { color: var(--text); }
+
+  /* ===== Hero ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 0 6%;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,92,255,0.18), transparent 70%);
+    top: 10%; left: 50%; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .hero .tag {
+    color: var(--accent2); font-size: 0.9rem; letter-spacing: 3px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.15; }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--text-dim); max-width: 560px; margin: 20px 0 32px; font-size: 1.1rem; }
+  .btn {
+    display: inline-block; padding: 13px 32px; border-radius: 10px;
+    font-weight: 600; text-decoration: none; transition: all .25s;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #fff;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(124,92,255,0.4); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); margin-left: 12px; }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  /* ===== Sections ===== */
+  section { padding: 90px 6%; max-width: 1200px; margin: 0 auto; }
+  .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+  .section-sub { color: var(--text-dim); margin-bottom: 44px; }
+
+  /* ===== Project Grid ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 40px rgba(124,92,255,0.15);
+  }
+  .card .icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 18px;
+    background: rgba(124,92,255,0.12);
+  }
+  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .card p { color: var(--text-dim); font-size: 0.93rem; flex: 1; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .card .tags span {
+    font-size: 0.75rem; padding: 4px 10px; border-radius: 20px;
+    background: rgba(0,212,255,0.1); color: var(--accent2);
+  }
+  .card a.visit {
+    color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem;
+  }
+  .card a.visit:hover { text-decoration: underline; }
+
+  /* ===== About ===== */
+  .about-box {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 36px;
+  }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .skills span {
+    padding: 7px 16px; border-radius: 20px; font-size: 0.88rem;
+    border: 1px solid var(--border); color: var(--text-dim);
+  }
+
+  /* ===== Contact ===== */
+  .contact { text-align: center; }
+  .contact .section-title span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .contact-card {
+    display: flex; align-items: center; gap: 18px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px 26px;
+    max-width: 520px; margin: 0 auto 18px; text-align: left;
+    transition: border-color .25s, transform .25s;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .contact-card .cicon {
+    width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+    border: 1px solid var(--accent);
+    display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+  }
+  .contact-card h4 { font-size: 1.05rem; margin-bottom: 2px; }
+  .contact-card a { color: var(--accent2); text-decoration: none; font-size: 0.98rem; }
+  .contact-card .cicon.wa { border-color: #25D366; }
+  .contact-card a.wa-link { color: #25D366; }
+  .quote-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px 30px;
+    max-width: 520px; margin: 0 auto; color: var(--text-dim);
+  }
+  .quote-card span { color: var(--accent2); }
+  .connect-label {
+    margin: 34px 0 6px; font-size: 0.85rem; letter-spacing: 1px;
+    color: var(--accent); font-weight: 600;
+  }
+  .socials { display: flex; justify-content: center; gap: 18px; margin-top: 12px; }
+  .socials a {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim); text-decoration: none; font-size: 1.1rem;
+    transition: all .2s;
+  }
+  .socials a:hover { border-color: var(--accent); color: var(--text); transform: translateY(-3px); }
+
+  /* ===== Visitor Form ===== */
+  .vform {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px; max-width: 520px;
+    margin: 0 auto 40px; text-align: left;
+  }
+  .vform label {
+    display: block; font-size: 0.82rem; color: var(--accent2);
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .vform input, .vform textarea {
+    width: 100%; padding: 12px 14px; margin-bottom: 16px;
+    border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text);
+    font-size: 0.98rem; font-family: inherit; outline: none;
+    transition: border-color .2s;
+  }
+  .vform input:focus, .vform textarea:focus { border-color: var(--accent); }
+  .vform textarea { resize: vertical; min-height: 90px; }
+  .vform button {
+    width: 100%; padding: 13px; border: none; border-radius: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .vform button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,92,255,0.35); }
+  .vform .fmsg { margin-top: 12px; font-size: 0.92rem; display: none; }
+
+  /* ===== WhatsApp ===== */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366; color: #fff; text-decoration: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.45);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 10px 28px rgba(37,211,102,0.6); }
+  .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+
+  footer {
+    text-align: center; padding: 26px; color: var(--text-dim);
+    font-size: 0.85rem; border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .btn-ghost { margin-left: 0; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Shivjeet</div>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="tag">Web Developer</div>
+  <h1>Building Modern Websites.<br><span>Creating Digital Experiences.</span></h1>
+  <p>Clean code. Responsive design. Seamless user experience. I'm passionate about transforming ideas into fast, scalable, and beautiful web applications.</p>
+  <div>
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-ghost">Contact Me</a>
+  </div>
+</header>
+
+<section id="projects">
+  <h2 class="section-title">My Websites</h2>
+  <p class="section-sub">Explore the websites I've designed and built.</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">💈</div>
+      <h3>Saloon Men</h3>
+      <p>A premium men's salon website with services, gallery, reviews, and an online booking system.</p>
+      <div class="tags"><span>Live</span></div>
+      <a class="visit" href="https://shivjeetganguly123-sketch.github.io/saloon-Men/" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">💎</div>
+      <h3>Jewellery Website</h3>
+      <p>An elegant jewellery store website showcasing collections with a rich, luxurious design.</p>
+      <div class="tags"><span>Live</span></div>
+      <a class="visit" href="http://15.206.90.204" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Esha Tuition Classes</h3>
+      <p>A tuition classes website with course details, schedules, and enquiry options for students.</p>
+      <div class="tags"><span>Live</span></div>
+      <a class="visit" href="https://shivjeetganguly123-sketch.github.io/Esha-Tuition-Classes/" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">💇</div>
+      <h3>Grow Hair</h3>
+      <p>A hair care website offering treatments and tips for healthy hair growth.</p>
+      <div class="tags"><span>Live</span></div>
+      <a class="visit" href="https://grow-hair-production.up.railway.app/" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">🍱</div>
+      <h3>Tiffin Service</h3>
+      <p>A tiffin service website with menu, plans, and easy ordering for daily homestyle meals.</p>
+      <div class="tags"><span>Live</span></div>
+      <a class="visit" href="https://shivjeetganguly123-sketch.github.io/Tiffin-service/" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏠</div>
+      <h3>Iron Gate</h3>
+      <p>A showcase website for custom iron gates and fabrication work with designs and contact info.</p>
+      <div class="tags"><span>Live</span></div>
+      <a class="visit" href="https://shivjeetganguly123-sketch.github.io/iron-gate/" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">🦷</div>
+      <h3>Dental</h3>
+      <p>A dental clinic website with treatments, appointment booking, and patient information.</p>
+      <div class="tags"><span>Live</span></div>
+      <a class="visit" href="https://shivjeetganguly123-sketch.github.io/Dental/" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">🍬</div>
+      <h3>Sweets</h3>
+      <p>A sweet shop website displaying traditional sweets and specialties with a colorful design.</p>
+      <div class="tags"><span>Live</span></div>
+      <a class="visit" href="https://shivjeetganguly123-sketch.github.io/sweets/" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="card">
+      <div class="icon">🍰</div>
+      <h3>Cake</h3>
+      <p>A cake shop website featuring custom cakes, flavors, and celebration orders.</p>
+      <div class="tags"><span>Live</span></div>
+      <a class="visit" href="https://shivjeetganguly123-sketch.github.io/Cake/" target="_blank">Visit Website →</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <p class="section-sub">A little about who I am</p>
+  <div class="about-box">
+    <p>I'm Shivjeet, a self-driven Web Developer dedicated to crafting modern digital experiences. From responsive front-end interfaces to efficient back-end solutions, I enjoy building websites that are fast, functional, and beautifully designed while continuously expanding my technical skills.</p>
+    <div class="skills">
+      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Python</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title">Get In <span>Touch</span></h2>
+  <p class="section-sub">Have a project in mind or just want to say hello?<br>I'd love to hear from you. Feel free to reach out anytime.</p>
+
+  <form class="vform" id="visitorForm" onsubmit="return sendForm(event)">
+    <label for="fName">Name *</label>
+    <input id="fName" type="text" placeholder="Your name" required maxlength="100">
+    <label for="fEmail">Email *</label>
+    <input id="fEmail" type="email" placeholder="Your email" required maxlength="100">
+    <label for="fPhone">Phone</label>
+    <input id="fPhone" type="tel" placeholder="Your phone number" maxlength="20">
+    <label for="fMsg">Message</label>
+    <textarea id="fMsg" placeholder="Your message..." maxlength="2000"></textarea>
+    <button type="submit">Send Message</button>
+    <p class="fmsg" id="fMsgStatus"></p>
+  </form>
+
+  <div class="contact-card">
+    <div class="cicon">✉️</div>
+    <div>
+      <h4>Email</h4>
+      <a href="mailto:shivjeetganguly12345@gmail.com">shivjeetganguly12345@gmail.com</a>
+    </div>
+  </div>
+
+  <div class="contact-card">
+    <div class="cicon">📞</div>
+    <div>
+      <h4>Phone</h4>
+      <a href="tel:+919270097832">+91 9270097832</a>
+    </div>
+  </div>
+
+  <div class="contact-card">
+    <div class="cicon wa">💬</div>
+    <div>
+      <h4>WhatsApp</h4>
+      <a class="wa-link" href="https://wa.me/919270097832?text=Hi%20Shivjeet!%20I%20saw%20your%20portfolio." target="_blank">Chat on WhatsApp →</a>
+    </div>
+  </div>
+
+  <div class="quote-card">
+    Always open to new <span>opportunities</span>, exciting <span>projects</span>, and meaningful <span>collaborations</span>.
+  </div>
+
+  <p class="connect-label">— Let's Connect —</p>
+  <div class="socials">
+    <a href="https://linkedin.com/" target="_blank" title="LinkedIn">in</a>
+    <a href="https://twitter.com/" target="_blank" title="Twitter / X">𝕏</a>
+    <a href="https://instagram.com/" target="_blank" title="Instagram">IG</a>
+  </div>
+</section>
+
+<footer>© 2026 Shivjeet. Crafted with ❤️ using HTML, CSS &amp; JavaScript.</footer>
+
+<a class="wa-float" href="https://wa.me/919270097832?text=Hi%20Shivjeet!%20I%20saw%20your%20portfolio." target="_blank" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.5c1.2.5 2.5.7 3.8.7 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.2 0-2.4-.2-3.5-.7l-.6-.3-4.9.9 1-4.7-.4-.6c-1-1.6-1.5-3.5-1.5-5.4 0-5.5 4.4-9.9 9.9-9.9s9.9 4.4 9.9 9.9-4.4 9.8-9.9 9.8zm5.4-7.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+async function sendForm(e) {
+  e.preventDefault();
+  const status = document.getElementById('fMsgStatus');
+  const data = {
+    name: document.getElementById('fName').value.trim(),
+    email: document.getElementById('fEmail').value.trim(),
+    phone: document.getElementById('fPhone').value.trim(),
+    message: document.getElementById('fMsg').value.trim()
+  };
+  try {
+    const r = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const j = await r.json();
+    if (j.ok) {
+      status.style.display = 'block'; status.style.color = 'var(--accent2)';
+      status.textContent = 'Thank you! Your message has been sent. ✓';
+      document.getElementById('visitorForm').reset();
+    } else { throw new Error(j.error); }
+  } catch (err) {
+    status.style.display = 'block'; status.style.color = '#ff6b6b';
+    status.textContent = 'Message could not be sent right now. Please use WhatsApp or email instead.';
+  }
+  return false;
+}
+</script>
+
+</body>
+</html>
