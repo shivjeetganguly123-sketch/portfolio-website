@@ -342,90 +342,13 @@
   <h2 class="section-title">Get In <span>Touch</span></h2>
   <p class="section-sub">Have a project in mind or just want to say hello?<br>I'd love to hear from you. Feel free to reach out anytime.</p>
 
-  <form class="vform" id="visitorForm" onsubmit="return sendForm(event)">
-    <label for="fName">Name *</label>
-    <input id="fName" type="text" placeholder="Your name" required maxlength="100">
-    <label for="fEmail">Email *</label>
-    <input id="fEmail" type="email" placeholder="Your email" required maxlength="100">
-    <label for="fPhone">Phone</label>
-    <input id="fPhone" type="tel" placeholder="Your phone number" maxlength="20">
-    <label for="fMsg">Message</label>
-    <textarea id="fMsg" placeholder="Your message..." maxlength="2000"></textarea>
-    <button type="submit">Send Message</button>
-    <p class="fmsg" id="fMsgStatus"></p>
-  </form>
-
-  <div class="contact-card">
-    <div class="cicon">✉️</div>
-    <div>
-      <h4>Email</h4>
-      <a href="mailto:shivjeetganguly12345@gmail.com">shivjeetganguly12345@gmail.com</a>
-    </div>
-  </div>
-
-  <div class="contact-card">
-    <div class="cicon">📞</div>
-    <div>
-      <h4>Phone</h4>
-      <a href="tel:+919270097832">+91 9270097832</a>
-    </div>
-  </div>
-
-  <div class="contact-card">
-    <div class="cicon wa">💬</div>
-    <div>
-      <h4>WhatsApp</h4>
-      <a class="wa-link" href="https://wa.me/919270097832?text=Hi%20Shivjeet!%20I%20saw%20your%20portfolio." target="_blank">Chat on WhatsApp →</a>
-    </div>
-  </div>
-
+  <a href="https://www.fiverr.com/s/BbmRv9d" class="btn btn-primary" style="margin-bottom:36px" target="_blank" rel="noopener">Hire me on Fiverr</a>
   <div class="quote-card">
     Always open to new <span>opportunities</span>, exciting <span>projects</span>, and meaningful <span>collaborations</span>.
-  </div>
-
-  <p class="connect-label">— Let's Connect —</p>
-  <div class="socials">
-    <a href="https://linkedin.com/" target="_blank" title="LinkedIn">in</a>
-    <a href="https://twitter.com/" target="_blank" title="Twitter / X">𝕏</a>
-    <a href="https://instagram.com/" target="_blank" title="Instagram">IG</a>
   </div>
 </section>
 
 <footer>© 2026 Shivjeet. Crafted with ❤️ using HTML, CSS &amp; JavaScript.</footer>
-
-<a class="wa-float" href="https://wa.me/919270097832?text=Hi%20Shivjeet!%20I%20saw%20your%20portfolio." target="_blank" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.5c1.2.5 2.5.7 3.8.7 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.2 0-2.4-.2-3.5-.7l-.6-.3-4.9.9 1-4.7-.4-.6c-1-1.6-1.5-3.5-1.5-5.4 0-5.5 4.4-9.9 9.9-9.9s9.9 4.4 9.9 9.9-4.4 9.8-9.9 9.8zm5.4-7.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
-</a>
-
-<script>
-async function sendForm(e) {
-  e.preventDefault();
-  const status = document.getElementById('fMsgStatus');
-  const data = {
-    name: document.getElementById('fName').value.trim(),
-    email: document.getElementById('fEmail').value.trim(),
-    phone: document.getElementById('fPhone').value.trim(),
-    message: document.getElementById('fMsg').value.trim()
-  };
-  try {
-    const r = await fetch('/api/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    const j = await r.json();
-    if (j.ok) {
-      status.style.display = 'block'; status.style.color = 'var(--accent2)';
-      status.textContent = 'Thank you! Your message has been sent. ✓';
-      document.getElementById('visitorForm').reset();
-    } else { throw new Error(j.error); }
-  } catch (err) {
-    status.style.display = 'block'; status.style.color = '#ff6b6b';
-    status.textContent = 'Message could not be sent right now. Please use WhatsApp or email instead.';
-  }
-  return false;
-}
-</script>
 
 </body>
 </html>
